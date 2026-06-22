@@ -1,0 +1,15 @@
+{
+  "name": "qira-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "QIRA Explorer — Quanta Knowledge Platform Demo",
+  "scripts": {
+    "dev:server": "pnpm --filter server dev",
+    "dev:client": "pnpm --filter client dev",
+    "dev": "concurrently \"pnpm dev:server\" \"pnpm dev:client\"",
+    "build": "pnpm --filter shared build && pnpm --filter server build && pnpm --filter client build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

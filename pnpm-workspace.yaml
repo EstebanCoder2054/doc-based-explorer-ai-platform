@@ -1,0 +1,10 @@
+packages:
+  - "client"
+  - "server"
+  - "shared"
+allowBuilds:
+  esbuild: true
+  protobufjs: true
+  puppeteer: true
+  sharp: true
+  unrs-resolver: true
