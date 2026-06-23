@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import chatRouter from "./routes/chat";
+import agentRouter from "./routes/agent";
 import chunksRouter from "./routes/chunks";
 import sourcesRouter from "./routes/sources";
 import metricsRouter from "./routes/metrics";
@@ -17,6 +18,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/chat", chatRouter);
+app.use("/agent", agentRouter);
 app.use("/chunks", chunksRouter);
 app.use("/sources", sourcesRouter);
 app.use("/metrics", metricsRouter);

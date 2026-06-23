@@ -7,6 +7,7 @@ import { Zap } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "Chat" },
+  // { href: "/agent", label: "LangGraph Agent" },
   { href: "/chunks", label: "Chunk Explorer" },
   { href: "/flow", label: "Flow Visualizer" },
   { href: "/metrics", label: "Observability" },
