@@ -60,6 +60,38 @@ export async function* streamChat(
   }
 }
 
+export async function* streamAgent(question: string): AsyncGenerator<StreamEvent> {
+  const response = await fetch(`${API_URL}/agent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question, top_k: 5 }),
+  });
+
+  if (!response.ok || !response.body) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    let event = "";
+    for (const line of lines) {
+      if (line.startsWith("event: ")) { event = line.slice(7).trim(); }
+      else if (line.startsWith("data: ")) {
+        try { yield { type: event as StreamEvent["type"], data: JSON.parse(line.slice(6)) }; } catch {}
+        event = "";
+      }
+    }
+  }
+}
+
 export async function getSources() {
   const res = await fetch(`${API_URL}/sources`);
   return res.json();
